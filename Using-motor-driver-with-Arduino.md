@@ -1,5 +1,3 @@
-# How to use Motor driver #
-
 #### Dual VNH3SP30 Motor Driver Carrier MD03A
 
 The motor driver's name is MD03A and its datasheets are available [here](https://www.pololu.com/product/707) 
