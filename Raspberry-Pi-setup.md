@@ -30,11 +30,8 @@ Please note that the use of the `dd` tool can overwrite any partition of your ma
 
 - If your SD card shows up more than once in the output of df due to having multiple partitions on the SD card, you should unmount all of these partitions.
 
-- In the terminal, write the image to the card with the command below, making sure you replace the input file `if=` argument with the path to your `.img` file, and the `/dev/sdd` in the output file `of=` argument with the right device name. This is very important, as you will lose all data on the hard drive if you provide the wrong device name. Make sure the device name is the name of the whole SD card as described above, not just a partition of it; for example, `sdd`, not `sdds1` or `sddp1`, and `mmcblk0`, not `mmcblk0p1`.
-
-```bash
-dd bs=4M if=2016-05-27-raspbian-jessie.img of=/dev/sdd
-```
+- In the terminal, write the image to the card with the command below, making sure you replace the input file `if=` argument with the path to your `.img` file, and the `/dev/sdd` in the output file `of=` argument with the right device name. This is very important, as you will lose all data on the hard drive if you provide the wrong device name. Make sure the device name is the name of the whole SD card as described above, not just a partition of it; for example, `sdd`, not `sdds1` or `sddp1`, and `mmcblk0`, not `mmcblk0p1`.  
+`dd bs=4M if=2016-05-27-raspbian-jessie.img of=/dev/sdd`
 - Please note that block size set to `4M` will work most of the time; if not, please try 1M, although this will take considerably longer.
 
 - Also note that if you are not logged in as root you will need to prefix this with `sudo`.
