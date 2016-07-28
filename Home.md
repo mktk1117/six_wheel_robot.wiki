@@ -5,6 +5,7 @@ It consists with
 - Dual VNH3SP30 Motor Driver Carrier MD03A
 - Arduino
 - Raspberry Pi
+- Wifi module
 - camera
 
 # Contents
