@@ -4,7 +4,7 @@
 
 The motor driver's name is MD03A and its datasheets are available [here](https://www.pololu.com/product/707) 
 
-> ![MD03A](MD03A.jpg)
+> ![MD03A](images/MD03A.jpg)
 
 
 ## Connection
