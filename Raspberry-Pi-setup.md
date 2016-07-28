@@ -12,7 +12,7 @@ Download it from here. [Download Page](https://www.raspberrypi.org/downloads/ras
 [Official guidance](https://www.raspberrypi.org/documentation/installation/installing-images/README.md)
 
 After downloading the .zip file, unzip it to get the image file (.img) for writing to your SD card.
-Then, write the image to microSD card. From here instructions are for Linux only.
+Then, write the image to microSD card. From here on instructions are for Linux only. If you use other OS, please see the official guidance.
 
 =====
 
