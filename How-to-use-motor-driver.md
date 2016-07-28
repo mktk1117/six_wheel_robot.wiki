@@ -11,13 +11,13 @@ The motor driver's name is MD03A and its datasheets are available [here](https:/
 
 First, you have to connect the motors, power, and motor driver to Arduino.
 Connection would be like this.
-> ![motor_drive_connection_schematic](motor_drive_schematic.png)
-> ![motor_drive_connection_breadboard](motor_drive_breadboard.png)
+> ![motor_drive_connection_schematic](images/motor_drive_schematic.png)
+> ![motor_drive_connection_breadboard](images/motor_drive_breadboard.png)
 
 Input the PWM signals to PWM pins of motor driver. The driver controls the speed of motors with these pins.
 
 Input the direction signals to IN_A and IN_B pins. The driver decides the directions of each motors.
-![inputs](inputs.png)
+![inputs](images/inputs.png)
 
 ## Programing 
 
