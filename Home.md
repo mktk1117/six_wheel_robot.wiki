@@ -1,3 +1,13 @@
+# Six-Wheel robot
+This is a project to make a six-wheel robot with Arduino and Raspberry Pi.  
+It consists with
+
+- six wheel car platform
+- Dual VNH3SP30 Motor Driver Carrier MD03A
+- Arduino
+- Raspberry Pi
+- camera
+
 # Contents
 
 1. [How to use motor driver(MD03A) with Arduino](https://github.com/mktk1117/six_wheel_robot/wiki/How-to-use-motor-driver)
@@ -5,3 +15,4 @@
 3. [Raspberry Pi setup]()
 4. [ROS installation and setup for Raspberry Pi]()
 5. [Communication between Arduino and Raspberry Pi]()
+6. [Communication between Raspberry Pi and PC]()
