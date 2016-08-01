@@ -54,7 +54,7 @@ Add these two lines and save it.
 212.191.89.116 raspberry
 212.191.89.123 mypc
 ```
-Change `212.191.89.116` and `212.191.89.123` to what you just checked.
+Change `212.191.89.116` and `212.191.89.123` to what you have just checked.
 
 Check if the hosts is right by using `ping`
 ```bash
