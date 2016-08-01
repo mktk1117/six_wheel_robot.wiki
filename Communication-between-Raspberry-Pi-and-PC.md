@@ -113,3 +113,17 @@ data: hello world 1464543259.44
 ---
 data: hello world 1464543259.54
 ```
+
+## Add some commands to `~/.bashrc`
+It would be easy with adding `export` command to `~/.bashrc` of Raspberry Pi and your PC.
+
+At Raspberry Pi,
+```bash
+pi@raspberry$ echo 'export ROS_HOSTNAME=raspberry' >> ~/.bashrc
+pi@raspberry$ echo 'export ROS_MASTER_URI=http://raspberry:11311' >> ~/.bashrc
+```
+At your PC,
+```bash
+$ echo 'export ROS_HOSTNAME=mypc' >> ~/.bashrc
+$ echo 'export ROS_MASTER_URI=http://raspberry:11311' >> ~/.bashrc
+```
