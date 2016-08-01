@@ -180,6 +180,3 @@ You will see something similar to:
 [INFO] [WallTime: 1314931975.283708] /listener_17657_1314931968795I heard hello world 1314931975.28
 ```
 Now that you have examined the simple publisher and subscriber
-
-# Communicate with other PC
-See [this page](http://wiki.ros.org/ROS/Tutorials/MultipleMachines)
