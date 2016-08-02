@@ -47,7 +47,7 @@ $ssh pi@212.191.89.123
 First, you have to set hosts name.
 Edit the file `/etc/hosts` with some editor.
 ```bash
-pi@raspberry$ sudo vi /etc/hosts
+pi@raspberry$sudo vi /etc/hosts
 ```
 Add these two lines and save it.
 ```bash
@@ -65,26 +65,26 @@ $ping raspberry
 In this tutorial, we use Raspberry Pi as a master.
 Before starting roscore, export to `ROS_HOSTNAME` and `ROS_MASTER_URI`
 ```bash
-pi@raspberry$ export ROS_HOSTNAME=raspberry
-pi@raspberry$ export ROS_MASTER_URI=http://raspberry:11311
-pi@raspberry$ roscore
+pi@raspberry$export ROS_HOSTNAME=raspberry
+pi@raspberry$export ROS_MASTER_URI=http://raspberry:11311
+pi@raspberry$roscore
 ```
 
 ###3. See messages from Raspberry Pi from your PC
 First, start talker at Raspberry Pi
 ```bash
-pi@raspberry$ rosrun beginner_tutorials talker.py 
+pi@raspberry$rosrun beginner_tutorials talker.py 
 ```
 
 Then, export to `ROS_HOSTNAME` and `ROS_MASTER_URI`
 ```bash
-$ export ROS_HOSTNAME=mypc
-$ export ROS_MASTER_URI=http://raspberry:11311
+$export ROS_HOSTNAME=mypc
+$export ROS_MASTER_URI=http://raspberry:11311
 ```
 
 Now, you can see rostopic of Raspberry Pi
 ```bash
-$ rostopic list
+$rostopic list
 ```
 You can see like this
 ```bash
@@ -95,7 +95,7 @@ You can see like this
 
 Then, you can see the messages by `rostopic echo`
 ```bash
-$ rostopic echo /chatter
+$rostopic echo /chatter
 ```
 It would be like this
 ```bash
@@ -119,11 +119,11 @@ It would be easy with adding `export` command to `~/.bashrc` of Raspberry Pi and
 
 At Raspberry Pi,
 ```bash
-pi@raspberry$ echo 'export ROS_HOSTNAME=raspberry' >> ~/.bashrc
-pi@raspberry$ echo 'export ROS_MASTER_URI=http://raspberry:11311' >> ~/.bashrc
+pi@raspberry$echo 'export ROS_HOSTNAME=raspberry' >> ~/.bashrc
+pi@raspberry$echo 'export ROS_MASTER_URI=http://raspberry:11311' >> ~/.bashrc
 ```
 At your PC,
 ```bash
-$ echo 'export ROS_HOSTNAME=mypc' >> ~/.bashrc
-$ echo 'export ROS_MASTER_URI=http://raspberry:11311' >> ~/.bashrc
+$echo 'export ROS_HOSTNAME=mypc' >> ~/.bashrc
+$echo 'export ROS_MASTER_URI=http://raspberry:11311' >> ~/.bashrc
 ```
