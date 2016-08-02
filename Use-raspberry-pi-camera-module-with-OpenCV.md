@@ -31,3 +31,20 @@ Then, see it by doing
 ```bash
 xli image.jpg
 ```
+
+## Publish ROS image(Not worked)
+First install required packages
+```bash
+$ sudo apt-get install ros-indigo-image-transport ros-indigo-image-transport-plugins ros-indigo-image-transport-plugins ros-indigo-camera-info-manager
+```
+Then, clone the repository, and build it.
+```bash
+$ cd ~/catkin_ws/src
+$ git clone https://github.com/fpasteau/raspicam_node.git
+$ cd ~/catkin_ws
+$ catkin_make
+```
+
+## Use OpenCV with raspicam
+Since I installed OpenCV 3.1.0, [raspicam_cv](https://github.com/robidouille/robidouille/tree/master/raspicam_cv) did not work.
+So, used [raspicam](https://github.com/cedricve/raspicam) instead.
