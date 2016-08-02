@@ -13,7 +13,7 @@ Then, write this code to the Arduino.
 
 ## ROS Code
 
-Then, Raspberry Pi should receive the control command from `/cmd_vel` and translate it to the rotation of each motor and send it to Arduino.
+Then, Raspberry Pi should receive the control command from `/cmd_vel` and translate it to the rotation signal of each motor and send it to Arduino.
 If you are not familiar with `cmd_vel` please see [Understanding ROS Topics](http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics)
 
 Please move to `catkin_ws/src` and download and make the code.
