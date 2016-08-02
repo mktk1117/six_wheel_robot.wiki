@@ -18,3 +18,4 @@ It consists with
 5. [Communication between Arduino and Raspberry Pi](https://github.com/mktk1117/six_wheel_robot/wiki/Communication-between-Arduino-and-Raspberry-Pi)
 6. [Communication between Raspberry Pi and PC](https://github.com/mktk1117/six_wheel_robot/wiki/Communication-between-Raspberry-Pi-and-PC)
 7. [Make a ROS package to communicate with Arduino to control motors](https://github.com/mktk1117/six_wheel_robot/wiki/Make-a-ROS-package-to-communicate-with-Arduino-to-control-motors)
+8. [Use raspberry pi camera module with OpenCV]()
