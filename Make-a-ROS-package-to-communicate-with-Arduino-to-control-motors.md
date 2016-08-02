@@ -78,3 +78,89 @@ This script receives messages from `cmd_vel` and translates them to the rotation
 Then, it sends to Arduino. At the same time, it receives the messages from Arduino and publishes to `/arduino`.
 
 # Run the program
+Connect Raspberry Pi and Arduino like [Communication between Arduino and Raspberry Pi](https://github.com/mktk1117/six_wheel_robot/wiki/Communication-between-Arduino-and-Raspberry-Pi)
+
+And don't forget to prepare [Communication between Raspberry Pi and PC](https://github.com/mktk1117/six_wheel_robot/wiki/Communication-between-Raspberry-Pi-and-PC)
+
+## 1. roscore
+First, run the roscore at Raspberry Pi
+```bash
+pi@raspberry$ roscore
+```
+
+## 2. Run motor_driver node
+Second, login with another terminal with ssh and run the motor_driver node.
+```bash
+pi@raspberry$ rosrun motor_driver motor_driver.py
+```
+
+## 3. Check from your PC
+If Raspberry Pi is successfully connected with PC, rostopic can be seen from your PC
+```bash
+$ rostopic list
+```
+It should be like this,
+```bash
+/arduino
+/cmd_vel
+/rosout
+/rosout_agg
+```
+
+Let's check the `arduino` message. Do command `$ rostopic echo /arduino` 
+It should be like this
+```bash
+data: 0,0,0,0,0,0
+
+---
+data: 0,0,0,0,0,0
+
+---
+data: 0,0,0,0,0,0
+
+---
+data: 0,0,0,0,0,0
+
+---
+data: 0,0,0,0,0,0
+
+---
+data: 0,0,0,0,0,0
+
+---
+data: 0,0,0,0,0,0
+
+---
+data: 0,0,0,0,0,0
+```
+
+## 4. Control from your PC
+Then, let's control the six-wheel car from your PC.
+At your PC, run 
+```bash
+$rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+```
+
+If it is not installed in your PC, install it with
+```bash
+$sudo apt-get install ros-indigo-teleop-twist-keyboard
+```
+
+### Control
+Look the instruction on screen
+```bash
+Reading from the keyboard  and Publishing to Twist!
+---------------------------
+Moving around:
+   u    i    o
+   j    k    l
+   m    ,    .
+
+q/z : increase/decrease max speeds by 10%
+w/x : increase/decrease only linear speed by 10%
+e/c : increase/decrease only angular speed by 10%
+anything else : stop
+
+CTRL-C to quit
+```
+
