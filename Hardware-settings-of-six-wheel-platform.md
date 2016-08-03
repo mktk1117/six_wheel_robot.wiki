@@ -42,3 +42,14 @@ Connect Arduino and motor driver as the table below.
 |      11      |       3      |    2PWM      |
 |      A1      |       3      |    2IN<sub>A</sub>    |
 |      A0      |       3      |    2IN<sub>B</sub>    |
+
+## 2. Connect the battery and motors to motor driver
+It would be like this.
+![arduino_connected](images/arduino_connected.jpg)
+
+## 3. Connect the Raspberry Pi and its battery
+Before connection, it would be like this.
+![rover_needed](images/rover_needed.jpg)
+After connection, if would be like this.
+![all_connected](images/all_connected.jpg)
+
