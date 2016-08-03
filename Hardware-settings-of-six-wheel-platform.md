@@ -48,6 +48,11 @@ It would be like this.
 ![arduino_connected](images/arduino_connected.jpg)
 
 ## 3. Connect the Raspberry Pi and its battery
+### Power source for Raspberry Pi
+The gpio pin header is like this.
+![raspi_gpio](images/raspi_gpio.png)
+Connect 5V battery to this *DC Power 5V* and *Ground*
+### Connect
 Before connection, it would be like this.
 ![rover_needed](images/rover_needed.jpg)
 After connection, if would be like this.
