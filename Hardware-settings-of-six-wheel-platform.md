@@ -51,7 +51,7 @@ It would be like this.
 ### Power source for Raspberry Pi
 The gpio pin header is like this.
 ![raspi_gpio](images/raspi_gpio.png)
-Connect 5V battery to this *DC Power 5V* and *Ground*
+Connect 5V battery to this **DC Power 5V** and **Ground**
 ### Connect
 Before connection, it would be like this.
 ![rover_needed](images/rover_needed.jpg)
