@@ -10,7 +10,7 @@
 - Wifi module for Raspberry Pi
 
 ##1. Connect Motor drivers and Arduino
-Pin name of motor driver is like below.
+Pin names of the motor driver are like below.
 
 ![motor_driver_pin](images/motor_driver_pin.jpg)
 
