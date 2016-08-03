@@ -52,7 +52,9 @@ It would be like this.
 The gpio pin header is like this.
 ![raspi_gpio](images/raspi_gpio.png)
 Connect 5V battery to this **DC Power 5V** and **Ground**
-Reference: [how-do-i-power-my-raspberry-pi](http://www.modmypi.com/blog/how-do-i-power-my-raspberry-pi)
+
+Reference: [How do I power my Raspberry Pi?](http://www.modmypi.com/blog/how-do-i-power-my-raspberry-pi)
+
 ### Connect
 Before connection, it would be like this.
 ![rover_needed](images/rover_needed.jpg)
