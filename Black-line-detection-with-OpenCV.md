@@ -24,6 +24,42 @@ and, calculate the each pixel value with the equation below
 
 _pixel_ = (255 - _grayscale_) x *black_ratio*
 
+### The Code
+```cpp
+void LineDetector::extract_black(Mat* src, Mat* dst, double th_g){
+    // loop for each pixel
+    // skip some pixels to calculate fast
+    for(int y = 0; y < src->rows; y=y+skip_step_){
+            for(int x = 0; x < src->cols; x=x+skip_step_){　　　　
+                    double r = src->data[ y * src->step + x * src->elemSize()];
+                    double g = src->data[ y * src->step + x * src->elemSize() + 1];
+                    double b = src->data[ y * src->step + x * src->elemSize() + 2];
+
+                    // calculate the distance between R, B and G
+                    double distance = sqrt((r - g) * (r - g) + (r - b) * (r - b) + (g - b) * (g - b));
+
+                    // black_ratio = (1 - distance / 411)^4
+                    double black_ratio = 1 - (distance / 411);
+                    if(black_ratio < 0){
+                        black_ratio = 0;
+                    }
+                    black_ratio = black_ratio * black_ratio;
+                    black_ratio = black_ratio * black_ratio;
+
+                    // grayscale 
+                    int gray = 0.3 * r + 0.59 * g + 0.11 * b;
+                    int p = (255 - gray) * black_ratio;
+
+                    // binarize
+                    if(p > th_g){
+                        dst->data[ y / skip_step_ * dst->step + x / skip_step_ * dst->elemSize()] = 255;
+                    }
+            }
+    }
+    return;
+}
+```
+
 ### Result
 The result of the extracting black part is like below.
 
@@ -31,6 +67,12 @@ The result of the extracting black part is like below.
 
 ##2. Apply sobel filter
 Then apply sobel filter to the black image.
+```cpp
+Mat black_image = Mat::zeros(Size(org.cols / ld.skip_step_ + 1, org.rows / ld.skip_step_ + 1), CV_8U);
+ld.extract_black(&org, &black_image, 130);
+Mat filteredx = black_image.clone();
+Sobel(black_image, filteredx, CV_8U, 1, 0);
+```
 The result is like below.
 
 ![sobel](images/sobel_filtered.jpg)
@@ -43,7 +85,69 @@ So, before applying the hough transform, detecting the horizon line is needed.
 To detect, I calculated the variance along the x axis.
 
 Scan from the bottom, and if the variance is higher than a certain threshold, that position can be detected as the horizon line.
+### The Code
+```cpp
+void LineDetector::calc_variance(Mat *src, vector<int> *variance, int th, int direction){
+    // direction 0 -> x axis, 1 -> y axis 
+    if(direction == 0){
+        // loop for each pixel
+        // skip some pixels to calculate fast
+        for(int y = 0; y < src->rows; y=y+skip_step_){
+            int mx = 0;
+            int mx2 = 0;
+            int n = 0;
+            // sum for x axis
+            for(int x = 0; x < src->cols; x=x+skip_step_){
+                double p = src->data[ y * src->step + x * src->elemSize()];
+                if(p > th){
+                    mx += x;
+                    mx2 += x * x;
+                }
+                n++;
+            }
+            // calculate variance 
+            // V = E(X^2) - E(X)^2
+            int v = mx2 / n - (mx / n) * (mx / n);
+            variance->push_back(v);
+        }
+    }
+    else{
+        for(int x = 0; x < src->cols; x=x+skip_step_){
+            int my = 0;
+            int my2 = 0;
+            int n = 0;
+            // sum for y axis
+            for(int y = 0; y < src->rows; y=y+skip_step_){
+                double p = src->data[ y * src->step + x * src->elemSize()];
+                if(p > th){
+                    my += y;
+                    my2 += y * y;
+                }
+                n++;
+            }
+            // calculate variance 
+            // V = E(X^2) - E(X)^2
+            int v = my2 / n - (my / n) * (my / n);
+            variance->push_back(v);
+        }
+    }
+}
+```
+Use this function to detect horizon.
+```cpp
+vector<int> variance;
+ld.calc_variance(&filteredx, &variance, 100, 0);
 
+int y_border = 0;
+
+for(int i = variance.size(); i > 0; i--){
+    cout << variance[i] << endl;
+    if(variance[i] > 30){
+        y_border = i;
+        break;
+    }
+}
+```
 The result is like below.
 
 ![horizon](images/horizon.jpg)
@@ -52,6 +156,11 @@ The result is like below.
 Then the last step is applying Hough transform to the image below the horizon line.
 Before applying I binarized the image.
 
+```cpp
+Mat cutted(filteredx, Rect(0, y_border, filteredx.cols, (filteredx.rows - y_border)));
+vector<Vec4i> lines;
+HoughLinesP(cutted, lines, 1, CV_PI/180, 80, 30, 8 );
+```
 The result is like below.
 
 ![blackline_detection](images/blackline_detection.jpg)
