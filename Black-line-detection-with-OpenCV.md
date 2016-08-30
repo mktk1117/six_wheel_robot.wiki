@@ -165,12 +165,6 @@ The result is like below.
 
 ![blackline_detection](images/blackline_detection.jpg)
 
-
-
-### The result
-
-![result](images/result.jpg)
-
 ##5. Top view transformation
 To use the result of line detection, the problem is that the image is captured from the vehicle camera and the position on the image is different from the position in the real world.
 To solve this problem, transformation from the vehicle viewpoint image to the top view image is used.
