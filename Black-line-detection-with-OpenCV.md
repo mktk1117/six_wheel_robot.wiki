@@ -238,5 +238,8 @@ Each detected lines has two points, so use this function and get two transformed
 ```
 
 ### Result
+####Before
+![](images/before_transformed.jpg)
+####After
 ![](images/transformed_line.jpg)
 
