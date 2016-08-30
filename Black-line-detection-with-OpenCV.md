@@ -171,7 +171,7 @@ To solve this problem, transformation from the vehicle viewpoint image to the to
 ###Homography transform
 >The Homography transformation is a popular geo-referencing technique used worldwide. It is based on quite complex geometric and mathematic concepts, known as "homogeneous coordinates" and "projective planes", the explanation of which is not within the scope of this document.
 
-![projectivemapping](image/projectivemapping.png)
+![projectivemapping](images/projectivemapping.png)
 
 ####Homography matrix
 The transformation is based on this formulation,
@@ -212,7 +212,7 @@ const cv::Mat homography_matrix = cv::getPerspectiveTransform(src_pt,dst_pt)
 where, cutted_org is cutted image and org is original image.
 
 #### Result of homography transformation.
-![](image/after_transformation.png)
+![](images/after_transformation.png)
 
 
 
