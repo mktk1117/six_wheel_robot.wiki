@@ -212,10 +212,33 @@ const cv::Mat homography_matrix = cv::getPerspectiveTransform(src_pt,dst_pt)
 where, cutted_org is cutted image and org is original image.
 
 #### Result of homography transformation.
-![](images/after_transformation.jpg)
+![](images/after_transformed.jpg)
 
+##6. Apply top view transformation only for lines
+To reduce the computation, this homography transformation is applied only for detected lines.
+To apply, a function that transform a point can be used.
+```cpp
+Vector2d LineDetector::transform_point_homography(Vector2d point){
+    Vector3d p(point.x(), point.y(), 1);
+    Vector3d t = homography_matrix_ * p;
+    Vector2d result(t.x() / t.z(), t.y() / t.z());
+    return result;
+}
+```
+Each detected lines has two points, so use this function and get two transformed points.
+```cpp
+   for(unsigned int i = 0; i < lines.size(); i++){
+        Vec4i l = lines[i];
+        Vector2d p1(l[0] * skip_step_, l[1] * skip_step_);
+        Vector2d p2(l[2] * skip_step_, l[3] * skip_step_);
+        // transform the point to the floor coordinate
+        Vector2d pstart = transform_point_homography(p1);
+        Vector2d pend = transform_point_homography(p2);
+   }
+```
 
-
+### Result
+![](images/transformed_line.jpg)
 
 
 
