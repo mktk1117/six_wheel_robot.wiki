@@ -165,6 +165,22 @@ The result is like below.
 
 ![blackline_detection](images/blackline_detection.jpg)
 
+##5. Top view transformation
+To use the result of line detection, the problem is that the image is captured from the vehicle camera and the position on the image is different from the position in the real world.
+To solve this problem, transformation from the vehicle viewpoint image to the top view image is used.
+###Homography transform
+>The Homography transformation is a popular geo-referencing technique used worldwide. It is based on quite complex geometric and mathematic concepts, known as "homogeneous coordinates" and "projective planes", the explanation of which is not within the scope of this document.
+![projectivemapping](image/projectivemapping.png)
+
+The transformation is based on this formulation,
+![](http://mathurl.com/zxq6mpa)
+
+This formulation can be described as below,
+![](http://mathurl.com/jaakoj5)
+
+
+
+
 ## The result
 
 ![result](images/result.jpg)
