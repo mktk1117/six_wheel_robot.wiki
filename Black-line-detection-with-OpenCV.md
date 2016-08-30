@@ -170,13 +170,51 @@ To use the result of line detection, the problem is that the image is captured f
 To solve this problem, transformation from the vehicle viewpoint image to the top view image is used.
 ###Homography transform
 >The Homography transformation is a popular geo-referencing technique used worldwide. It is based on quite complex geometric and mathematic concepts, known as "homogeneous coordinates" and "projective planes", the explanation of which is not within the scope of this document.
+
 ![projectivemapping](image/projectivemapping.png)
 
+####Homography matrix
 The transformation is based on this formulation,
-![](http://mathurl.com/zxq6mpa)
+
+![](http://mathurl.com/zxq6mpa.png)
 
 This formulation can be described as below,
-![](http://mathurl.com/jaakoj5)
+
+![](http://mathurl.com/jaakoj5.png)
+
+The matrix is called homography matrix.
+
+####How to calculate homography matrix
+To calculate the matrix, defining four points is enough 
+by using `getPerspectiveTransform` of OpenCV, ([Documentation](http://docs.opencv.org/2.4/modules/imgproc/doc/geometric_transformations.html)).
+
+In this project, I defined the four point as the figure.
+
+![](image/homography.png)
+
+Upper square is cutted image and below square is projected square.
+
+The sample code of calculating using this function is below.
+```cpp
+const cv::Point2f src_pt[]={
+                cv::Point2f(0, 0),
+                cv::Point2f(cutted_org.cols , 0),
+                cv::Point2f(cutted_org.cols , cutted_org.rows),
+                cv::Point2f(0, cutted_org.rows)};
+const cv::Point2f dst_pt[]={
+                cv::Point2f(0, org.rows),
+                cv::Point2f(0.0, 0.0),
+                cv::Point2f(org.cols / 1, 1.5 * org.rows / 5),
+                cv::Point2f(org.cols / 1, 3.5 * org.rows / 5 )};
+    
+const cv::Mat homography_matrix = cv::getPerspectiveTransform(src_pt,dst_pt)
+```
+where, cutted_org is cutted image and org is original image.
+
+#### Result of homography transformation.
+![](image/after_transformation.png)
+
+
 
 
 
