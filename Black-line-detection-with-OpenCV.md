@@ -190,7 +190,7 @@ by using `getPerspectiveTransform` of OpenCV, ([Documentation](http://docs.openc
 
 In this project, I defined the four point as the figure.
 
-![](image/homography.png)
+![](images/homography.png)
 
 Upper square is cutted image and below square is projected square.
 
@@ -212,7 +212,7 @@ const cv::Mat homography_matrix = cv::getPerspectiveTransform(src_pt,dst_pt)
 where, cutted_org is cutted image and org is original image.
 
 #### Result of homography transformation.
-![](images/after_transformation.png)
+![](images/after_transformation.jpg)
 
 
 
