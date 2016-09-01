@@ -9,6 +9,9 @@
 - USB cable for Arduino
 - Wifi module for Raspberry Pi
 
+## Hardware architecture
+The whole architecture is like this.
+![](images/system_hardware.png)
 ##1. Connect Motor drivers and Arduino
 Pin names of the motor driver are like below.
 
