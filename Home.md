@@ -16,12 +16,12 @@ It consists with
 ## Architecture with node.js
 This is the planned architecture.
 However, there was a problem with Socket.IO in C++ so the next simple architecture was used.
-![](images/system_software.png)
+![](./images/system_software.png)
 
 ## Architecture without node.js
 Since there was a problem, C++ process directly sends serial command to Arduino.
 The disadvantage of this system is that we can't control the robot remotely.
-![](images/system_software2.png)
+![](./images/system_software2.png)
 
 # Contents
 
