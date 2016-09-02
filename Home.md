@@ -9,6 +9,20 @@ It consists with
 - Wifi module
 - camera
 
+# Hardware architecture
+![](images/system_hardware.png)
+
+# Software architecture
+## Architecture with node.js
+This is the planned architecture.
+However, there was a problem with Socket.IO in C++ so the next simple architecture was used.
+![](images/system_software.png)
+
+## Architecture without node.js
+Since there was a problem, C++ process directly sends serial command to Arduino.
+The disadvantage of this system is that we can't control the robot remotely.
+![](images/system_software2.png)
+
 # Contents
 
 1. [Using motor driver(MD03A) with Arduino](https://github.com/mktk1117/six_wheel_robot/wiki/Using-motor-driver-with-Arduino)
