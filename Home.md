@@ -10,7 +10,7 @@ It consists with
 - camera
 
 # Hardware architecture
-![system_hardware](images/system_hardware.png)
+![system_hardware](system_hardware.png)
 
 # Software architecture
 ## Architecture with node.js
