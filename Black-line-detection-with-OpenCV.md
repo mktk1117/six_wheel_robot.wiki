@@ -3,8 +3,8 @@ The objective is to recognize where is the black line in the image like this.
 
 ![src](images/src.jpg)
 
-##1. Extract the black part
-###1. Calculate the distance between RGB
+## 1. Extract the black part
+### 1. Calculate the distance between RGB
 First, calculate the distance between RGB because the black color's value of R, B and G seems to be equal.
 The distance can be calculated by
 
@@ -15,7 +15,7 @@ Then, define the black_ratio as below.
 
 ![](http://mathurl.com/j5utl83.png)
 
-###2. Make filtered grayscale picture
+### 2. Make filtered grayscale picture
 Then, first calculate the grayscale value
 
 _grayscale_ = 0.3R + 0.59G + 0.11B
@@ -65,7 +65,7 @@ The result of the extracting black part is like below.
 
 ![black](images/black.jpg)
 
-##2. Apply sobel filter
+## 2. Apply sobel filter
 Then apply sobel filter to the black image.
 ```cpp
 Mat black_image = Mat::zeros(Size(org.cols / ld.skip_step_ + 1, org.rows / ld.skip_step_ + 1), CV_8U);
@@ -77,7 +77,7 @@ The result is like below.
 
 ![sobel](images/sobel_filtered.jpg)
 
-##3. Detect the horizon
+## 3. Detect the horizon
 After applying the sobel filter, we want to use Hough transform to detect the line.  
 But, the problem is there are many lines above the horizon line.
 So, before applying the hough transform, detecting the horizon line is needed.
@@ -152,7 +152,7 @@ The result is like below.
 
 ![horizon](images/horizon.jpg)
 
-##4. Apply hough transform
+## 4. Apply hough transform
 Then the last step is applying Hough transform to the image below the horizon line.
 Before applying I binarized the image.
 
@@ -165,7 +165,7 @@ The result is like below.
 
 ![blackline_detection](images/blackline_detection.jpg)
 
-##5. Top view transformation
+## 5. Top view transformation
 To use the result of line detection, the problem is that the image is captured from the vehicle camera and the position on the image is different from the position in the real world.
 To solve this problem, transformation from the vehicle viewpoint image to the top view image is used.
 ###Homography transform
@@ -184,7 +184,7 @@ This formulation can be described as below,
 
 The matrix is called homography matrix.
 
-####How to calculate homography matrix
+#### How to calculate homography matrix
 To calculate the matrix, defining four points is enough 
 by using `getPerspectiveTransform` of OpenCV, ([Documentation](http://docs.opencv.org/2.4/modules/imgproc/doc/geometric_transformations.html)).
 
@@ -214,7 +214,7 @@ where, cutted_org is cutted image and org is original image.
 #### Result of homography transformation.
 ![](images/after_transformed.jpg)
 
-##6. Apply top view transformation only for lines
+## 6. Apply top view transformation only for lines
 To reduce the computation, this homography transformation is applied only for detected lines.
 To apply, a function that transform a point can be used.
 ```cpp
@@ -238,8 +238,8 @@ Each detected lines has two points, so use this function and get two transformed
 ```
 
 ### Result
-####Before
+#### Before
 ![](images/before_transformed.jpg)
-####After
+#### After
 ![](images/transformed_line.jpg)
 
